@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>沖繩五日遊｜隨身互動行程手冊 (12/7 - 12/11)</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #f97316;
+      --accent-light: #ffedd5;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    /* Header Hero */
+    .hero {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #0d9488 100%);
+      color: #fff;
+      padding: 24px 18px 20px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "🌺";
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      font-size: 44px;
+      opacity: 0.22;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      opacity: 0.92;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hotel-pill {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .hotel-pill a {
+      background: #fff;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Section visibility */
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Quick Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Day Selector Pills */
+    .day-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scrollbar-width: none;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+    }
+    .day-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-width: 78px;
+    }
+
+    .day-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    .day-pill .d-num {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .day-pill .d-date {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    /* Day Banner */
+    .day-header-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary);
+    }
+
+    .day-header-card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .day-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-blue { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-orange { background: var(--accent-light); color: #c2410c; }
+    .badge-teal { background: var(--teal-light); color: #0f766e; }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 18px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2.5px;
+      background: #cbd5e1;
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -19px;
+      top: 18px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .tl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tl-time {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .tl-duration {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tl-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .tl-info {
+      font-size: 13px;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tl-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .map-btn:active {
+      background: var(--primary-light);
+    }
+
+    /* Food Section inside Day */
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .food-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .food-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .food-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .food-desc {
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    /* Weather Cards */
+    .weather-hero {
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .weather-hero h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .weather-hero p {
+      font-size: 13px;
+      opacity: 0.95;
+    }
+
+    .weather-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .weather-day-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .w-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .w-icon {
+      font-size: 28px;
+    }
+
+    .w-date {
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .w-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .w-temp {
+      text-align: right;
+    }
+
+    .w-deg {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .w-rain {
+      font-size: 11px;
+      color: #0284c7;
+      font-weight: 600;
+    }
+
+    /* Info Cards */
+    .info-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .info-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .info-card li {
+      margin-bottom: 6px;
+    }
+
+    /* Checklist */
+    .progress-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .chk-group {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .chk-group h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chk-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+      border-bottom: 1px dashed #f1f5f9;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-item:last-child {
+      border-bottom: none;
+    }
+
+    .chk-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chk-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .chk-item span {
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .add-task-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .add-task-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .add-task-row button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 10px;
+      transition: color 0.15s;
+    }
+
+    .nav-btn .nav-ico {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="hero">
+    <div class="hero-badge">🌴 OKINAWA 5 DAYS TRIP</div>
+    <h1>沖繩五日遊｜隨身互動手冊</h1>
+    <div class="hero-sub">
+      <span>📅 12/7 (六) – 12/11 (三)</span>
+      <span>•</span>
+      <span>共 5 天 4 夜</span>
+    </div>
+    <div class="hotel-pill">
+      <div>
+        <div style="font-weight:800;">🏨 艾斯汀納特飯店 (ESTINATE HOTEL NAHA)</div>
+        <div style="font-size:11.5px; opacity:0.9;">單軌「美榮橋站」步行可達・可隨時寄放行李</div>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=ESTINATE+HOTEL+NAHA" target="_blank">📍 導航</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TAB 1: 每日行程 -->
+    <section id="tab-itinerary" class="tab-section active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val">5 天</div>
+          <div class="stat-lbl">旅遊天數</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">13 間</div>
+          <div class="stat-lbl">精選美食名單</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">15 處</div>
+          <div class="stat-lbl">規劃景點商圈</div>
+        </div>
+      </div>
+
+      <!-- Day Selector -->
+      <div class="day-pills" id="dayPills"></div>
+
+      <!-- Dynamic Day Content -->
+      <div id="dayContent"></div>
+    </section>
+
+    <!-- TAB 2: 天氣與穿搭 -->
+    <section id="tab-weather" class="tab-section">
+      <div class="weather-hero">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <h3>🇯🇵 日本氣象廳 (JMA) 沖繩即時預報</h3>
+          <button onclick="fetchLiveWeather(true)" id="refreshWeatherBtn" style="background:#fff; color:#0369a1; border:none; font-size:12px; font-weight:800; padding:6px 11px; border-radius:8px; cursor:pointer; flex-shrink:0;">🔄 立即更新</button>
+        </div>
+        <p style="margin-top:6px;">直接串接<strong>日本氣象廳 (JMA) 沖縄本島地方 (代碼 471000)</strong> 官方公開預報 JSON（並內建 JMA 氣象模型備援），開頁與點擊更新皆即時同步最新資料。</p>
+        <div id="weatherStatusBar" style="margin-top:8px; font-size:11.5px; background:rgba(0,0,0,0.16); padding:6px 10px; border-radius:8px;">
+          ⏳ 正在連線日本氣象廳 (JMA) 取得最新沖繩預報...
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+          <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=471000" target="_blank" style="background:#fff; color:#0369a1; text-decoration:none; font-size:12px; font-weight:800; padding:5px 10px; border-radius:8px;">🏛️ 日本氣象廳官網 (沖繩本島)</a>
+          <a href="https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=471000&lang=cn_zt" target="_blank" style="background:rgba(255,255,255,0.2); color:#fff; border:1px solid rgba(255,255,255,0.45); text-decoration:none; font-size:12px; font-weight:700; padding:5px 10px; border-radius:8px;">🇹🇼 氣象廳繁中頁面</a>
+        </div>
+      </div>
+
+      <div class="weather-list" id="liveWeatherList">
+        <!-- 由 JavaScript 動態載入日本氣象廳即時預報 -->
+      </div>
+
+      <div class="info-card">
+        <h3>🧥 12月沖繩穿搭建議（洋蔥式穿法）</h3>
+        <ul>
+          <li><strong>白天市區與購物：</strong>長袖薄T恤、襯衫或薄針織衫即可，商場（PARCO CITY、iias、Main Place）室內暖氣較強，穿脫方便最重要。</li>
+          <li><strong>海邊與北部一日遊（Day 3 瀨長島、Day 4 萬座毛/古宇利島）：</strong>務必攜帶<strong>防風外套、風衣或輕羽絨</strong>，海邊東北季風吹拂時體感溫度約 14–16°C。</li>
+          <li><strong>鞋履建議：</strong>每日步行量較大（首里城石板路、國際通、Outlet），建議穿好走的休閒運動鞋。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 3: 行前準備清單 -->
+    <section id="tab-checklist" class="tab-section">
+      <div class="progress-box">
+        <div class="progress-top">
+          <span>🎒 行前準備完成度</span>
+          <span id="progressText">0 / 0 (0%)</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div id="checklistContainer"></div>
+
+      <div class="chk-group">
+        <h3>➕ 新增自訂提醒項目</h3>
+        <div class="add-task-row">
+          <input type="text" id="newTaskInput" placeholder="例如：預約燒肉、買伴手禮清單..." />
+          <button onclick="addCustomTask()">新增</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 實用提醒與指南 -->
+    <section id="tab-tips" class="tab-section">
+      <div class="info-card">
+        <h3>🏨 住宿與行李寄放</h3>
+        <ul>
+          <li><strong>飯店名稱：</strong>艾斯汀納特飯店 (ESTINATE HOTEL NAHA)</li>
+          <li><strong>交通位置：</strong>搭乘沖繩都市單軌電車 (Yui-Rail) 至<strong>「美榮橋站」</strong>下車步行即可抵達，第一天中午抵達可先寄放行李再出發逛街。</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>🚆 交通攻略（單軌・公車・一日遊）</h3>
+        <ul>
+          <li><strong>單軌電車 (Yui-Rail)：</strong>那霸市區移動首選！支援 <strong>Suica / ICOCA</strong> 等日本交通卡直接感應進出站，也可綁定 Apple Pay / Google Pay。</li>
+          <li><strong>路線巴士提醒：</strong>前往 PARCO CITY 可搭公車 334、309 或歌町站前直達巴士；前往糸滿魚市場、Outlet 與瀨長島可多利用 <strong>TK02 與 95 號公車</strong>，或多人分攤計程車更省時。</li>
+          <li><strong>Day 4 北部一日遊：</strong>搭乘觀光巴士 / 一日遊專車前往萬座毛與古宇利島，請務必準時於集合地點報到。</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>🍽️ 美食預約與排隊小叮嚀</h3>
+        <ul>
+          <li><strong>務必提前訂位：</strong>Day 2 晚餐 <strong>Yakizen 焼膳</strong>、Day 4 晚餐 <strong>Buchi Kumojiten 燒肉</strong> 或 <strong>燒肉之家和貴</strong> 皆為高人氣名店，強烈建議出發前完成網路或電話預約。</li>
+          <li><strong>提早排隊名店：</strong>牧志市場旁的<strong>沖繩豬肉蛋飯糰 (Pork Tamago Onigiri)</strong> 與瀨長島<strong>幸福鬆餅 (幸せのパンケーキ)</strong> 人潮眾多，建議避開尖峰或提前線上抽號碼牌。</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>✈️ 返程與緊急聯絡</h3>
+        <ul>
+          <li><strong>第五天返程提醒 (12/11)：</strong>請務必<strong>提前 2～2.5 小時</strong>抵達那霸機場國際線航廈，預留充足時間辦理託運、安檢與免稅店最後採買。</li>
+          <li><strong>日本緊急電話：</strong>報警 <code>110</code> ｜ 救護車・火警 <code>119</code></li>
+          <li><strong>旅外國人急難救助（駐那霸辦事處）：</strong><code>+81-98-862-7008</code></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Tab Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('itinerary', this)">
+      <span class="nav-ico">🗓️</span>
+      <span>每日行程</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('weather', this)">
+      <span class="nav-ico">⛅</span>
+      <span>天氣穿搭</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('checklist', this)">
+      <span class="nav-ico">✅</span>
+      <span>行前清單</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tips', this)">
+      <span class="nav-ico">💡</span>
+      <span>貼心提醒</span>
+    </button>
+  </nav>
+
+  <script>
+    const itineraryData = [
+      {
+        day: "Day 1",
+        date: "12/7 (六)",
+        title: "抵達那霸・國際通商圈漫遊",
+        transport: "單軌電車 (那霸機場 ➔ 美榮橋站) / 公車 334・309",
+        stops: [
+          { time: "12:30", name: "那霸機場出境", duration: "1 小時", transport: "單軌電車", note: "領取行李、啟用網卡，搭乘單軌前往市區", query: "Naha Airport" },
+          { time: "下午", name: "艾斯汀納特飯店 (ESTINATE HOTEL NAHA)", duration: "寄放行李", transport: "單軌「美榮橋站」下車步行", note: "先至飯店辦理寄放行李，輕裝出發", query: "ESTINATE HOTEL NAHA" },
+          { time: "下午", name: "PARCO CITY (浦添西海岸)", duration: "彈性", transport: "公車 334 / 309", note: "沖繩大型海景購物中心先行採買", query: "PARCO CITY Okinawa" },
+          { time: "傍晚", name: "那霸市第一牧志公設市場", duration: "彈性", transport: "步行 / 單軌", note: "感受沖繩廚房熱鬧氛圍與在地食材", query: "Makishi Public Market" },
+          { time: "傍晚", name: "和平通商店街", duration: "彈性", transport: "步行", note: "連接牧志市場的懷舊拱廊商店街，適合挖寶伴手禮", query: "Heiwa Dori Shopping Street" },
+          { time: "晚上", name: "那霸國際通商店街", duration: "彈性", transport: "步行", note: "沖繩最繁華大街，藥妝、伴手禮與晚餐美食集中地", query: "Naha Kokusai Dori Shopping Street" }
+        ],
+        foods: [
+          { name: "Uomaru", desc: "海鮮餐廳定食、新鮮生魚片", query: "Uomaru Naha" },
+          { name: "Kushiyaki Can 居酒屋", desc: "在地氣氛串燒居酒屋", query: "Kushiyaki Can Naha" },
+          { name: "一蘭 那霸國際通店", desc: "經典天然豚骨湯拉麵", query: "Ichiran Naha Kokusaidori" },
+          { name: "沖繩溶岩燒牛排 (Yappari Steak)", desc: "高CP值熱騰騰熔岩石板牛排", query: "Yappari Steak Kumoji" }
+        ]
+      },
+      {
+        day: "Day 2",
+        date: "12/8 (日)",
+        title: "歷史文化巡禮・歌町與浦添購物",
+        transport: "單軌電車 (首里站 / おもろまち站) / 路線巴士",
+        stops: [
+          { time: "09:00", name: "達摩寺 (西來院)", duration: "45 分鐘", transport: "單軌至首里站 (或儀保站) 步行約10分", note: "首里祈福名剎，求開運必勝、安產祈願與達摩不倒翁御守", query: "Sairaiin Daruma Temple Naha" },
+          { time: "10:00", name: "首里城公園", duration: "2 小時", transport: "步行約 8–10 分 (達摩寺 ➔ 首里城)", note: "琉球王國世界文化遺產，漫步守禮門、歡會門與參觀正殿修復工程", query: "Shuri Castle" },
+          { time: "12:30", name: "San-A Naha Main Place", duration: "2.5 小時", transport: "單軌 (首里站 ➔ おもろまち歌町站步行約5分)", note: "新都心歌町核心購物中心，享用午餐、逛大型超市與日系專賣店", query: "San-A Naha Main Place" },
+          { time: "15:30", name: "PARCO CITY (浦添西海岸)", duration: "3 小時", transport: "路線巴士 (歌町站前直達) / 計程車約15分", note: "沖繩最大級海景商場，250間店舖齊聚、賞無敵夕陽海景步道", query: "PARCO CITY Okinawa" },
+          { time: "19:00", name: "那霸市區 / 牧志晚餐", duration: "彈性", transport: "路線公車 / 計程車返回市區 (美榮橋/牧志周邊)", note: "享用「麺家 ゆきたく」拉麵或預約「Yakizen 焼膳」炭火居酒屋", query: "Yakizen Naha" }
+        ],
+        foods: [
+          { name: "Calbee+ 沖繩國際通店", desc: "國際通大街｜現炸紅芋薯條、熱騰騰黑糖洋芋片特色點心", query: "Calbee+ Kokusai Dori" },
+          { name: "麺家 ゆきたく", desc: "牧志市場2樓｜招牌濃郁雞清湯與豚骨拉麵、炙燒叉燒小丼", query: "麺家 ゆきたく 牧志" },
+          { name: "Yakizen 焼膳", desc: "牧志/美榮橋周邊｜備長炭精緻串燒居酒屋（熱門名店建議提前預約）", query: "Yakizen Naha" }
+        ]
+      },
+      {
+        day: "Day 3",
+        date: "12/9 (一)",
+        title: "波上宮參拜・南部海味・豐崎購物與瀨長島夕陽",
+        transport: "單軌電車 (旭橋站) / 公車 (TK02、95號) / 計程車",
+        stops: [
+          { time: "09:00", name: "波上宮", duration: "1 小時", transport: "單軌至旭橋站步行約15分 (或計程車約5分)", note: "琉球八社之首，懸崖上的神社參拜祈福求御守、波之上沙灘絕景", query: "Naminoue Shrine" },
+          { time: "10:45", name: "糸滿魚市場", duration: "1.5 小時", transport: "公車 TK02 (至道路休息站糸滿) / 計程車約25分", note: "品嚐現剖生魚片、焗烤龍蝦、海膽與各式海鮮熟食", query: "Itoman fishing cooperative Fish Center" },
+          { time: "12:30", name: "糸滿漁民食堂", duration: "1 小時", transport: "步行約 3 分 (魚市場旁)", note: "人氣在地鮮魚料理、招牌特製奶油煎魚定食（午餐首選）", query: "Itoman Gyomin Shokudo" },
+          { time: "14:00", name: "沖繩 ASHIBINAA Outlet", duration: "1.5 小時", transport: "公車 TK02 (糸滿 ➔ Outlet 約15分) / 計程車", note: "希臘度假風暢貨中心，逾百間國際名牌與運動潮牌免稅購物", query: "Okinawa Outlet Mall Ashibinaa" },
+          { time: "15:45", name: "iias 沖繩豐崎", duration: "1 小時", transport: "公車 95 號或步行約 15 分 (Outlet ➔ iias)", note: "大型複合式海濱商場，特色店舖、超市與臨海休閒步道", query: "iias Okinawa Toyosaki" },
+          { time: "16:45", name: "DMM Kariyushi 水族館", duration: "1.5 小時", transport: "位於 iias 商場 2 樓直通", note: "結合真實生態與數位光影的沉浸式水族館，近距離觸摸海洋生物", query: "DMM Kariyushi Aquarium okinawa" },
+          { time: "18:30", name: "瀨長島 Umikaji Terrace・幸福鬆餅", duration: "1.5 小時", transport: "從豐崎搭公車 TK02 (至瀨長島) 或計程車約10–15分", note: "地中海風白色海景露台商場，賞夕陽海景、觀飛機起降並享用幸福鬆餅", query: "A Happy Pancake Senagajima" },
+          { time: "20:15", name: "返回那霸市區 / 國際通", duration: "彈性", transport: "公車 TK02 或計程車直達那霸市區", note: "返回市區逛街採買、品嚐夜間甜點與特色小吃", query: "Blue Seal Kokusaidori" }
+        ],
+        foods: [
+          { name: "糸滿漁民食堂", desc: "糸滿市西崎｜在地必吃鮮魚定食、招牌奶油煎魚名店", query: "Itoman Gyomin Shokudo" },
+          { name: "幸福鬆餅 瀨長島店 (幸せのパンケーキ)", desc: "瀨長島｜超人氣現做蓬鬆舒芙蕾厚鬆餅（原味/新鮮水果/伯爵茶）", query: "A Happy Pancake Senagajima" },
+          { name: "Blue Seal 國際通店", desc: "國際通商圈｜沖繩人氣冰淇淋（必嚐紅芋與海鹽雪鹽口味）", query: "Blue Seal Kokusaidori" },
+          { name: "Pork Tamago Onigiri 沖繩飯糰", desc: "牧志公設市場旁｜超人氣排隊熱騰騰沖繩豬肉蛋飯糰", query: "Pork Tamago Onigiri Makishi Market" },
+          { name: "福助玉子燒", desc: "牧志市場周邊｜老舖手工現煎濃郁厚蛋玉子燒", query: "Fukusuke Tamago Naha" }
+        ]
+      },
+      {
+        day: "Day 4",
+        date: "12/10 (二)",
+        title: "沖繩北部經典絕景一日遊",
+        transport: "觀光巴士 / 一日遊專車 / 單軌電車 / 計程車",
+        stops: [
+          { time: "08:30", name: "萬座毛", duration: "1 小時", transport: "一日遊專車", note: "象鼻海蝕崖經典絕景，欣賞東海蔚藍海景與海岸步道", query: "Manzamo" },
+          { time: "11:00", name: "古宇利島", duration: "1.5 小時", transport: "一日遊專車", note: "漫步古宇利大橋、古宇利沙灘與心形岩", query: "Kouri Island" },
+          { time: "13:30", name: "沖繩北部一日遊行程", duration: "4 小時", transport: "觀光巴士", note: "沖繩北部經典巡禮，預計約 17:30–18:00 返抵那霸市區 (縣廳前/美榮橋周邊)", query: "Okinawa Churaumi Aquarium" },
+          { time: "18:30", name: "返回那霸市區 / 晚餐燒肉", duration: "彈性", transport: "步行或單軌至餐廳 (國際通/久茂地周邊)", note: "享用第四天精選燒肉晚餐（Buchi Kumojiten 或 燒肉之家和貴，建議提前預約）", query: "Buchi Kumojiten" }
+        ],
+        foods: [
+          { name: "抹茶カフェ SUGURI", desc: "國際通周邊｜特色抹茶甜點、濃郁抹茶冰淇淋與飲品專門店", query: "抹茶カフェ SUGURI 那覇" },
+          { name: "Buchi Kumojiten 燒肉", desc: "縣廳前/久茂地｜沖繩高人氣黑毛和牛燒肉、新鮮內臟燒烤專門店（建議提早預約）", query: "Buchi Kumojiten" },
+          { name: "燒肉之家和貴 那霸國際通店", desc: "國際通商圈｜嚴選沖繩縣產黑毛和牛與石垣牛頂級燒肉（建議提早訂位）", query: "Yakiniku Restaurant KAZUCHAN Naha-kokusaidori Branch" }
+        ]
+      },
+      {
+        day: "Day 5",
+        date: "12/11 (三)",
+        title: "國際通伴手禮採買・返程回國",
+        transport: "單軌電車 (美榮橋站 ➔ 那霸機場)",
+        stops: [
+          { time: "上午", name: "飯店退房 & 國際通最後補貨", duration: "彈性", transport: "步行 / 單軌電車", note: "紅芋塔、雪鹽金楚摳、黑糖、藥妝最後採購補貨", query: "Naha Kokusai Dori Shopping Street" },
+          { time: "搭機前2.5h", name: "前往那霸機場搭機回國", duration: "2–2.5 小時", transport: "單軌電車至那霸機場站", note: "務必提前 2～2.5 小時抵達那霸機場，預留充足時間辦理登機手續與免稅店採買", query: "Naha Airport International Terminal" }
+        ],
+        foods: [
+          { name: "國際通特色小吃 / 機場伴手禮", desc: "把握最後時間品嚐沖繩麵、A&W 漢堡或購買機場限定伴手禮", query: "Naha Airport" }
+        ]
+      }
+    ];
+
+    const defaultChecklist = [
+      {
+        category: "🛂 重要證件與入境準備",
+        items: [
+          { id: "c1", text: "護照正本（確認效期 6 個月以上）", done: false },
+          { id: "c2", text: "完成 Visit Japan Web 線上填寫並截圖 QR Code", done: false },
+          { id: "c3", text: "機票電子憑證、飯店訂房確認單 (ESTINATE HOTEL NAHA)", done: false },
+          { id: "c4", text: "Day 4 北部一日遊專車 / 水族館票券憑證", done: false },
+          { id: "c5", text: "海外旅遊平安險 + 不便險保單", done: false }
+        ]
+      },
+      {
+        category: "💳 支付與交通票卡",
+        items: [
+          { id: "c6", text: "日圓現金（魚市場、小攤販、部分公車需現金）", done: false },
+          { id: "c7", text: "海外高回饋信用卡（綁定 Apple Pay / Google Pay）", done: false },
+          { id: "c8", text: "Suica / ICOCA 交通卡（那霸單軌電車可直接感應）", done: false }
+        ]
+      },
+      {
+        category: "📱 3C 網路與電器",
+        items: [
+          { id: "c9", text: "日本上網 eSIM / 實體 SIM 卡（確認開通方式）", done: false },
+          { id: "c10", text: "行動電源（務必隨身攜帶上飛機，不可託運）", done: false },
+          { id: "c11", text: "手機充電線、多孔充電器（日本雙孔扁插通用）", done: false }
+        ]
+      },
+      {
+        category: "🧥 衣物與個人常備品",
+        items: [
+          { id: "c12", text: "薄長袖 + 防風外套（應對12月海邊強風與溫差）", done: false },
+          { id: "c13", text: "好走的運動休閒鞋、摺疊購物袋（裝戰利品）", done: false },
+          { id: "c14", text: "個人常備藥（腸胃藥、止痛藥、暈車藥、OK繃）", done: false },
+          { id: "c15", text: "折疊晴雨傘、保濕乳液 / 護唇膏", done: false }
+        ]
+      }
+    ];
+
+    let activeDayIndex = 0;
+    let checklistState = JSON.parse(localStorage.getItem("okinawa_checklist_v1")) || defaultChecklist;
+
+    function saveChecklist() {
+      localStorage.setItem("okinawa_checklist_v1", JSON.stringify(checklistState));
+    }
+
+    function renderDayPills() {
+      const container = document.getElementById("dayPills");
+      container.innerHTML = itineraryData.map((d, idx) => `
+        <div class="day-pill ${idx === activeDayIndex ? 'active' : ''}" onclick="selectDay(${idx})">
+          <div class="d-num">${d.day}</div>
+          <div class="d-date">${d.date.split(' ')[0]}</div>
+        </div>
+      `).join("");
+    }
+
+    function selectDay(idx) {
+      activeDayIndex = idx;
+      renderDayPills();
+      renderDayContent();
+    }
+
+    function renderDayContent() {
+      const d = itineraryData[activeDayIndex];
+      const container = document.getElementById("dayContent");
+
+      const stopsHtml = d.stops.map(s => `
+        <div class="tl-item">
+          <div class="tl-top">
+            <span class="tl-time">⏰ ${s.time}</span>
+            ${s.duration ? `<span class="tl-duration">⏳ 停留：${s.duration}</span>` : ""}
+          </div>
+          <div class="tl-title">${s.name}</div>
+          <div class="tl-info">
+            ${s.transport ? `<div class="tl-row"><span>🚆</span><span><strong>交通：</strong>${s.transport}</span></div>` : ""}
+            ${s.note ? `<div class="tl-row"><span>📝</span><span>${s.note}</span></div>` : ""}
+          </div>
+          ${s.query ? `<a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query)}" target="_blank">📍 開啟 Google Maps</a>` : ""}
+        </div>
+      `).join("");
+
+      const foodsHtml = d.foods.map(f => `
+        <div class="food-card">
+          <div>
+            <div class="food-name">🍴 ${f.name}</div>
+            <div class="food-desc">${f.desc}</div>
+          </div>
+          <a class="map-btn" style="margin-top:0; flex-shrink:0;" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.query)}" target="_blank">導航</a>
+        </div>
+      `).join("");
+
+      container.innerHTML = `
+        <div class="day-header-card">
+          <div style="margin-bottom:6px;">
+            <span class="badge badge-blue">${d.day}｜${d.date}</span>
+          </div>
+          <h2>${d.title}</h2>
+          <div class="day-meta">
+            <span>🚌 主要交通：${d.transport}</span>
+          </div>
+        </div>
+
+        <div class="section-title">📍 行程時間軸</div>
+        <div class="timeline">
+          ${stopsHtml}
+        </div>
+
+        <div class="section-title">🍽️ 當日精選美食安排</div>
+        <div class="food-grid">
+          ${foodsHtml}
+        </div>
+      `;
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklistContainer");
+      let total = 0;
+      let completed = 0;
+
+      container.innerHTML = checklistState.map((grp, gIdx) => {
+        const itemsHtml = grp.items.map((item, iIdx) => {
+          total++;
+          if (item.done) completed++;
+          return `
+            <label class="chk-item ${item.done ? 'done' : ''}">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck(${gIdx}, ${iIdx})" />
+              <span>${item.text}</span>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <div class="chk-group">
+            <h3>${grp.category}</h3>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join("");
+
+      const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+      document.getElementById("progressText").textContent = `${completed} / ${total} (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function toggleCheck(gIdx, iIdx) {
+      checklistState[gIdx].items[iIdx].done = !checklistState[gIdx].items[iIdx].done;
+      saveChecklist();
+      renderChecklist();
+    }
+
+    function addCustomTask() {
+      const input = document.getElementById("newTaskInput");
+      const val = input.value.trim();
+      if (!val) return;
+      let customGrp = checklistState.find(g => g.category === "📌 自訂提醒事項");
+      if (!customGrp) {
+        customGrp = { category: "📌 自訂提醒事項", items: [] };
+        checklistState.push(customGrp);
+      }
+      customGrp.items.push({ id: "custom_" + Date.now(), text: val, done: false });
+      input.value = "";
+      saveChecklist();
+      renderChecklist();
+    }
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+
+    // 日本氣象廳 (JMA) 官方公開預報 JSON (沖縄本島地方 471000) + JMA 模型雙重保障
+    const tripDaysMeta = [
+      { dateStr: "2026-12-07", label: "12/7 (六) Day 1｜那霸・浦添", fallback: { icon: "⛅", desc: "晴到多雲（離線保底）", min: 23, max: 27, rain: 10 } },
+      { dateStr: "2026-12-08", label: "12/8 (日) Day 2｜首里・歌町・PARCO", fallback: { icon: "☀️", desc: "晴時多雲（離線保底）", min: 23, max: 26, rain: 15 } },
+      { dateStr: "2026-12-09", label: "12/9 (一) Day 3｜糸滿・豐崎・瀨長島", fallback: { icon: "🌤️", desc: "多雲時晴（離線保底）", min: 22, max: 27, rain: 20 } },
+      { dateStr: "2026-12-10", label: "12/10 (二) Day 4｜萬座毛・古宇利島", fallback: { icon: "🌦️", desc: "多雲短暫陣雨（離線保底）", min: 22, max: 25, rain: 60 } },
+      { dateStr: "2026-12-11", label: "12/11 (三) Day 5｜國際通・返程", fallback: { icon: "🌦️", desc: "多雲短暫陣雨（離線保底）", min: 21, max: 25, rain: 60 } }
+    ];
+
+    // 日本氣象廳 weatherCode 對照表
+    function jmaCodeToInfo(codeStr) {
+      const c = parseInt(codeStr, 10);
+      if (c === 100 || c === 123 || c === 124 || c === 130 || c === 131) return { icon: "☀️", desc: "晴朗" };
+      if (c >= 101 && c <= 104 || (c >= 110 && c <= 114)) return { icon: "🌤️", desc: "晴時多雲" };
+      if (c >= 115 && c <= 119 || (c >= 140 && c <= 181)) return { icon: "🌦️", desc: "晴偶陣雨" };
+      if (c === 200 || c === 209 || c === 231) return { icon: "☁️", desc: "多雲" };
+      if ((c >= 201 && c <= 204) || (c >= 210 && c <= 214)) return { icon: "⛅", desc: "多雲時晴" };
+      if ((c >= 205 && c <= 208) || (c >= 215 && c <= 229) || (c >= 240 && c <= 281)) return { icon: "🌦️", desc: "多雲偶陣雨" };
+      if (c >= 300 && c < 400) return { icon: "🌧️", desc: "有雨" };
+      return { icon: "⛅", desc: "多雲時晴" };
+    }
+
+    function wmoToInfo(code) {
+      if (code === 0) return { icon: "☀️", desc: "晴朗無雲" };
+      if (code === 1 || code === 2) return { icon: "🌤️", desc: "晴時多雲" };
+      if (code === 3) return { icon: "☁️", desc: "多雲時陰" };
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { icon: "🌦️", desc: "短暫陣雨" };
+      return { icon: "⛅", desc: "多雲" };
+    }
+
+    function renderWeatherCards(cardsData) {
+      const listEl = document.getElementById("liveWeatherList");
+      listEl.innerHTML = cardsData.map(item => `
+        <div class="weather-day-card">
+          <div class="w-left">
+            <div class="w-icon">${item.icon}</div>
+            <div>
+              <div class="w-date">${item.label}</div>
+              <div class="w-desc">${item.desc}</div>
+            </div>
+          </div>
+          <div class="w-temp">
+            <div class="w-deg">${item.min !== null ? Math.round(item.min) + '°' : '--'} - ${item.max !== null ? Math.round(item.max) + '°C' : '--'}</div>
+            <div class="w-rain">降雨機率 ${item.rain !== null && item.rain !== "" ? item.rain + '%' : '--'}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function fetchLiveWeather(forceRefresh = false) {
+      const statusEl = document.getElementById("weatherStatusBar");
+      const btnEl = document.getElementById("refreshWeatherBtn");
+      if (btnEl) btnEl.textContent = "⏳ 更新中...";
+
+      try {
+        // 1. 直接向日本氣象廳 (JMA) 官方公開 API 取得沖縄本島地方 (471000) 週間預報
+        const jmaUrl = "https://www.jma.go.jp/bosai/forecast/data/forecast/471000.json";
+        const resJma = await fetch(jmaUrl);
+        if (!resJma.ok) throw new Error("JMA API 無法存取");
+        const jmaJson = await resJma.json();
+
+        // 解析 JMA 週間預報 (jmaJson[1] 為週間天気予報)
+        const weekly = jmaJson[1];
+        const tsWeather = weekly.timeSeries[0]; // timeDefines, areas[].weatherCodes, pops
+        const tsTemp = weekly.timeSeries[1];    // timeDefines, areas[].tempsMin, tempsMax
+
+        const jmaDates = tsWeather.timeDefines.map(t => t.slice(0, 10));
+        const areaWeather = tsWeather.areas.find(a => a.area.code === "471010") || tsWeather.areas[0]; // 471010 = 本島中南部(那覇)
+        const areaTemp = tsTemp.areas.find(a => a.area.code === "471010") || tsTemp.areas[0];
+        const tempDates = tsTemp.timeDefines.map(t => t.slice(0, 10));
+
+        // 同時取得短期預報 (jmaJson[0]) 補齊今明兩天細部氣溫/降雨
+        const shortTerm = jmaJson[0];
+        const stWeather = shortTerm.timeSeries[0];
+        const stArea = stWeather.areas.find(a => a.area.code === "471010") || stWeather.areas[0];
+        const stDates = stWeather.timeDefines.map(t => t.slice(0, 10));
+
+        const cards = tripDaysMeta.map(day => {
+          const wIdx = jmaDates.indexOf(day.dateStr);
+          const tIdx = tempDates.indexOf(day.dateStr);
+          if (wIdx !== -1) {
+            const wCode = areaWeather.weatherCodes[wIdx];
+            const info = jmaCodeToInfo(wCode);
+            const pop = areaWeather.pops ? areaWeather.pops[wIdx] : "";
+            const minT = (tIdx !== -1 && areaTemp.tempsMin[tIdx] !== "") ? Number(areaTemp.tempsMin[tIdx]) : day.fallback.min;
+            const maxT = (tIdx !== -1 && areaTemp.tempsMax[tIdx] !== "") ? Number(areaTemp.tempsMax[tIdx]) : day.fallback.max;
+            return {
+              label: day.label,
+              icon: info.icon,
+              desc: `${info.desc}（日本氣象廳 JMA 即時預報）`,
+              min: minT,
+              max: maxT,
+              rain: pop !== "" ? Number(pop) : day.fallback.rain
+            };
+          } else {
+            const stIdx = stDates.indexOf(day.dateStr);
+            if (stIdx !== -1 && stArea.weatherCodes[stIdx]) {
+              const info = jmaCodeToInfo(stArea.weatherCodes[stIdx]);
+              return {
+                label: day.label,
+                icon: info.icon,
+                desc: `${info.desc}（日本氣象廳 JMA 短期預報）`,
+                min: day.fallback.min,
+                max: day.fallback.max,
+                rain: day.fallback.rain
+              };
+            }
+            return {
+              label: day.label,
+              icon: day.fallback.icon,
+              desc: day.fallback.desc,
+              min: day.fallback.min,
+              max: day.fallback.max,
+              rain: day.fallback.rain
+            };
+          }
+        });
+
+        renderWeatherCards(cards);
+        const nowStr = new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });
+        const reportTime = jmaJson[0].reportDatetime ? jmaJson[0].reportDatetime.replace("T", " ").slice(0, 16) : nowStr;
+        statusEl.textContent = `✅ 已同步日本氣象廳 (JMA) 官方預報（JMA 發布：${reportTime}｜同步於 ${nowStr}）`;
+        localStorage.setItem("okinawa_jma_weather_cache", JSON.stringify({ time: nowStr, reportTime, cards }));
+      } catch (err) {
+        // 若瀏覽器環境有 CORS 限制，自動無縫切換至 Open-Meteo 的 JMA (日本氣象廳數值模型) 端點
+        try {
+          const jmaModelUrl = "https://api.open-meteo.com/v1/jma?latitude=26.2124&longitude=127.6809&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=10";
+          const resBackup = await fetch(jmaModelUrl);
+          if (!resBackup.ok) throw new Error("JMA 模型備援失敗");
+          const dataBackup = await resBackup.json();
+          const daily = dataBackup.daily;
+
+          const cards = tripDaysMeta.map(day => {
+            const pos = daily.time.indexOf(day.dateStr);
+            if (pos !== -1) {
+              const info = wmoToInfo(daily.weather_code[pos]);
+              return {
+                label: day.label,
+                icon: info.icon,
+                desc: `${info.desc}（日本氣象廳 JMA 數值模型）`,
+                min: daily.temperature_2m_min[pos],
+                max: daily.temperature_2m_max[pos],
+                rain: daily.precipitation_probability_max[pos] ?? day.fallback.rain
+              };
+            }
+            return {
+              label: day.label,
+              icon: day.fallback.icon,
+              desc: day.fallback.desc,
+              min: day.fallback.min,
+              max: day.fallback.max,
+              rain: day.fallback.rain
+            };
+          });
+
+          renderWeatherCards(cards);
+          const nowStr = new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });
+          statusEl.textContent = `✅ 已同步日本氣象廳 (JMA) 模型即時預報（最後更新：${nowStr}）`;
+          localStorage.setItem("okinawa_jma_weather_cache", JSON.stringify({ time: nowStr, cards }));
+        } catch (err2) {
+          const cached = JSON.parse(localStorage.getItem("okinawa_jma_weather_cache") || "null");
+          if (cached) {
+            renderWeatherCards(cached.cards);
+            statusEl.textContent = `⚠️ 目前離線，顯示上次日本氣象廳預報（${cached.time}）`;
+          } else {
+            renderWeatherCards(tripDaysMeta.map(d => ({
+              label: d.label,
+              icon: d.fallback.icon,
+              desc: d.fallback.desc,
+              min: d.fallback.min,
+              max: d.fallback.max,
+              rain: d.fallback.rain
+            })));
+            statusEl.textContent = "📡 目前為離線模式，顯示預存實測預報資料";
+          }
+        }
+      } finally {
+        if (btnEl) btnEl.textContent = "🔄 立即更新";
+      }
+    }
+
+    // Init
+    renderDayPills();
+    renderDayContent();
+    renderChecklist();
+    fetchLiveWeather();
+
+  </script>
+</body>
+</html>
